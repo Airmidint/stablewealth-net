@@ -1,0 +1,25 @@
+# Dependencies/build caches
+node_modules/
+.wrangler/
+.cache/
+
+# Local deploy output
+dist/
+
+# Paid/private product files and backups
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*.zip
+
+# Local/system noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Secrets
+.env
+.env.*
+!.env.example

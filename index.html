@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stable Wealth Etsy Profit Calculator + Pricing Assistant</title>
+  <meta name="description" content="Estimate Etsy profit after marketplace fees, shipping, ads, and costs. Includes break-even price, target price, and conservative pricing guidance." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Stable Wealth home">Stable Wealth</a>
+      <div class="nav-links">
+        <a href="#calculator">Calculator</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#spreadsheet">Spreadsheet</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+
+    <section id="top" class="hero-grid">
+      <div>
+        <p class="eyebrow">StableWealth.net</p>
+        <h1>Etsy profit calculator with a practical Pricing Assistant</h1>
+        <p class="hero-copy">Stable Wealth — No hype. Just the numbers. Estimate profit for Etsy listings after fees, shipping, ads, and product costs, then compare break-even and target pricing for a global/US marketplace audience.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#calculator">Calculate my profit</a>
+          <a class="button secondary" href="#methodology">See the formula</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Example result">
+        <span class="card-label">Example insight</span>
+        <strong>“Your margin is thin.”</strong>
+        <p>Raise your price, lower costs, or reduce ad exposure before scaling this product.</p>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="section notice-section" aria-label="Important disclaimer">
+      <div class="notice-card">
+        <h2>Important disclaimer</h2>
+        <p>This free calculator provides estimates only. It is not tax, legal, accounting, investment, or financial advice. Etsy fees vary by country, listing type, currency, payment processor, tax handling, subscription, and seller-specific circumstances. Review your own statements before making pricing decisions.</p>
+        <p>Stable Wealth is independent and is not affiliated with, endorsed by, sponsored by, or officially connected to Etsy, Inc. “Etsy” is used only to identify the marketplace fee context.</p>
+        <p class="small-note">Last reviewed: 2026-06-03. Official fee reference: <a href="https://www.etsy.com/legal/fees/" rel="noopener noreferrer" target="_blank">Etsy Fees & Payments Policy</a>.</p>
+      </div>
+    </section>
+
+    <section id="calculator" class="section calculator-section">
+      <div class="section-heading">
+        <p class="eyebrow">Profit calculator</p>
+        <h2>Enter one product sale</h2>
+        <p>Use your best estimate for each cost. Fee defaults are editable because Etsy fees vary by region and can change.</p>
+      </div>
+
+      <div class="tool-layout">
+        <form id="profitForm" class="calculator-card" aria-label="Etsy profit calculator form">
+          <fieldset>
+            <legend>Sale details</legend>
+            <label>Selling price ($)<input id="sellingPrice" type="number" min="0" step="0.01" value="24.99" /></label>
+            <label>Shipping charged to customer ($)<input id="shippingCharged" type="number" min="0" step="0.01" value="4.99" /></label>
+            <label>Item/material cost ($)<input id="itemCost" type="number" min="0" step="0.01" value="6.50" /></label>
+            <label>Packaging cost ($)<input id="packagingCost" type="number" min="0" step="0.01" value="0.75" /></label>
+            <label>Shipping cost paid by seller ($)<input id="shippingCost" type="number" min="0" step="0.01" value="4.20" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Etsy fees and ads</legend>
+            <label>Listing fee ($)<input id="listingFee" type="number" min="0" step="0.01" value="0.20" /></label>
+            <label>Transaction fee (%)<input id="transactionFeePercent" type="number" min="0" step="0.01" value="6.5" /></label>
+            <label>Payment processing fee (%)<input id="paymentFeePercent" type="number" min="0" step="0.01" value="3" /></label>
+            <label>Fixed payment fee ($)<input id="fixedPaymentFee" type="number" min="0" step="0.01" value="0.25" /></label>
+            <label class="wide">Offsite/Etsy ads (%)
+              <input id="adPercent" type="number" min="0" step="0.01" value="0" />
+              <span class="preset-row" aria-label="Offsite ads presets">
+                <button class="preset-button" type="button" data-ad-preset="0">No offsite ads: 0%</button>
+                <button class="preset-button" type="button" data-ad-preset="12">Offsite ads: 12%</button>
+                <button class="preset-button" type="button" data-ad-preset="15">Offsite ads: 15%</button>
+              </span>
+            </label>
+            <label>Target profit margin (%)<input id="targetMargin" type="number" min="1" max="95" step="0.1" value="35" /></label>
+          </fieldset>
+
+          <button class="button primary full" type="submit">Calculate profit</button>
+        </form>
+
+        <section class="results-card" aria-live="polite">
+          <div class="result-topline">
+            <span>Estimated net profit</span>
+            <strong id="netProfit">$0.00</strong>
+          </div>
+          <div class="metrics-grid">
+            <div><span>Total revenue</span><strong id="totalRevenue">$0.00</strong></div>
+            <div><span>Total costs</span><strong id="totalCosts">$0.00</strong></div>
+            <div><span>Etsy fees + ads</span><strong id="totalFees">$0.00</strong></div>
+            <div><span>Profit margin</span><strong id="profitMargin">0%</strong></div>
+            <div><span>Break-even price</span><strong id="breakEvenPrice">$0.00</strong></div>
+            <div><span>Price needed for target margin</span><strong id="recommendedPrice">$0.00</strong></div>
+          </div>
+          <div id="adviceBox" class="advice-box">
+            <h3>Pricing Assistant</h3>
+            <p>Enter your numbers to get a practical pricing estimate.</p>
+          </div>
+          <div class="scenario-card">
+            <h3>Offsite Ads scenario comparison</h3>
+            <p class="small-note">Same sale inputs, compared with 0%, 12%, and 15% ad rates.</p>
+            <div class="scenario-table-wrap">
+              <table class="scenario-table">
+                <thead><tr><th>Ad rate</th><th>Net profit</th><th>Margin</th><th>Target price</th></tr></thead>
+                <tbody id="scenarioRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="small-note">Estimate only. Check Etsy’s official fee page and your seller dashboard for your region and account.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="methodology" class="section content-section">
+      <p class="eyebrow">Methodology</p>
+      <h2>How the calculator estimates Etsy profit</h2>
+      <p>The calculator treats one order as a simple revenue, cost, and fee model. All inputs are editable so you can adapt the estimate to your country, currency, product type, and current Etsy policies.</p>
+      <div class="formula-card">
+        <h3>Core formula</h3>
+        <p><strong>Revenue</strong> = selling price + shipping charged to customer</p>
+        <p><strong>Base costs</strong> = item/material cost + packaging cost + shipping cost paid by seller</p>
+        <p><strong>Estimated fees</strong> = listing fee + transaction fee + payment processing fee + fixed payment fee + ad/offsite ad fee</p>
+        <p><strong>Net profit</strong> = revenue - base costs - estimated fees</p>
+        <p><strong>Profit margin</strong> = net profit ÷ revenue</p>
+        <p><strong>Target price</strong> estimates the listing price needed to reach your selected margin after fixed costs and percentage fees.</p>
+      </div>
+    </section>
+
+    <section class="section content-section">
+      <p class="eyebrow">Assumptions and limitations</p>
+      <h2>What this calculator does not know</h2>
+      <ul class="plain-list">
+        <li>It does not import seller statements, tax records, refunds, coupons, VAT/GST, currency conversion, reserves, subscriptions, listing renewals beyond the entered listing fee, or multi-item order allocation.</li>
+        <li>Payment processing and regulatory fees can vary by country and payment method. Default US-style values are examples, not guarantees.</li>
+        <li>Offsite Ads can apply differently depending on seller eligibility and order source. Use the preset buttons for quick comparison, then confirm against your own Etsy data.</li>
+        <li>The Pricing Assistant is rule-based. It does not use AI, market demand data, competitor pricing, or conversion-rate forecasts.</li>
+      </ul>
+    </section>
+
+    <section id="spreadsheet" class="section offer-section">
+      <div class="offer-card">
+        <div>
+          <p class="eyebrow">Optional paid resource</p>
+          <h2>Stable Wealth Profit Tracker Spreadsheet</h2>
+          <p>If you want a more organized workflow, the planned spreadsheet will help track product costs, profit per sale, monthly revenue, break-even points, and price targets. The calculator above remains free.</p>
+          <ul>
+            <li>Product profit tracker</li>
+            <li>Break-even worksheet</li>
+            <li>Monthly sales tracker</li>
+            <li>Simple dashboard</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <span>Planned starter price</span>
+          <strong>$9.99</strong>
+          <a class="button primary full disabled" href="#" aria-disabled="true">Payment link coming soon</a>
+          <p class="small-note">No purchase is required to use this free calculator.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section content-section compact-section">
+      <p class="eyebrow">Privacy note</p>
+      <h2>Your inputs stay in this page</h2>
+      <p>This static calculator runs in your browser. It has no backend, account login, tracking script, or external dependency in this version. Do not enter private information you would not want visible on your own screen.</p>
+    </section>
+
+    <section id="faq" class="section faq-section">
+      <h2>FAQ</h2>
+      <details open><summary>Is this Etsy profit calculator free?</summary><p>Yes. The calculator is free to use. The optional spreadsheet tracker is a modest paid resource planned for sellers who want a reusable workbook.</p></details>
+      <details><summary>Are the Etsy fee defaults exact?</summary><p>No. They are editable estimates. Etsy fees vary by country, currency, tax handling, seller account, and order circumstances. Always check Etsy’s official fee information and your own seller statements.</p></details>
+      <details><summary>Why include shipping charged to the customer?</summary><p>Because shipping charged to the customer increases revenue, while shipping paid by the seller increases costs. Both affect profit and margin.</p></details>
+      <details><summary>Does this use real AI?</summary><p>No. The Pricing Assistant uses transparent rule-based guidance so the tool stays simple, static, and fast to launch.</p></details>
+      <details><summary>Is Stable Wealth affiliated with Etsy?</summary><p>No. Stable Wealth is independent and is not affiliated with, endorsed by, sponsored by, or officially connected to Etsy, Inc.</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Stable Wealth. No hype. Just the numbers.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
